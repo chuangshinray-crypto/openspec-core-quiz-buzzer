@@ -1,0 +1,47 @@
+{
+  "demo-layout-a": [
+    {
+      "id": 0,
+      "title": "合成講義 A｜自然科",
+      "cells": [
+        {"row": 0, "column": 0, "data": {"userEnteredValue": {"stringValue": "水的三態"}}},
+        {"row": 2, "column": 2, "data": {"note": "{{QUIZ:Q01}}", "userEnteredFormat": {"textFormat": {"bold": true}}}},
+        {"row": 5, "column": 1, "data": {"note": "{{QUIZ:Q02}}"}},
+        {"row": 8, "column": 4, "data": {"note": "{{QUIZ:Q03}}"}}
+      ]
+    }
+  ],
+  "demo-guided": [
+    {
+      "id": 18,
+      "title": "題組與單題｜自然科",
+      "merges": [
+        {"startRowIndex": 3, "endRowIndex": 5, "startColumnIndex": 1, "endColumnIndex": 2}
+      ],
+      "cells": [
+        {"row": 2, "column": 1, "data": {"userEnteredValue": {"stringValue": "題號"}}},
+        {"row": 2, "column": 3, "data": {"userEnteredValue": {"stringValue": "題目"}}},
+        {"row": 2, "column": 5, "data": {"userEnteredValue": {"stringValue": "作答"}}},
+        {"row": 3, "column": 1, "data": {"userEnteredValue": {"numberValue": 1}}},
+        {"row": 3, "column": 3, "data": {"userEnteredValue": {"stringValue": "水的固態"}}},
+        {"row": 3, "column": 5, "data": {"userEnteredValue": {"stringValue": "（1）"}}},
+        {"row": 4, "column": 3, "data": {"userEnteredValue": {"stringValue": "水的氣態"}}},
+        {"row": 4, "column": 5, "data": {"userEnteredValue": {"stringValue": "（2）"}}},
+        {"row": 6, "column": 1, "data": {"userEnteredValue": {"numberValue": 2}}},
+        {"row": 6, "column": 3, "data": {"userEnteredValue": {"stringValue": "水的液態"}}}
+      ]
+    }
+  ],
+  "demo-layout-b": [
+    {
+      "id": 47,
+      "title": "合成講義 B｜地理科",
+      "cells": [
+        {"row": 1, "column": 1, "data": {"userEnteredValue": {"stringValue": "認識臺灣"}}},
+        {"row": 4, "column": 7, "data": {"note": "{{QUIZ:Q01}}"}},
+        {"row": 4, "column": 9, "data": {"note": "{{QUIZ:Q02}}"}},
+        {"row": 11, "column": 3, "data": {"note": "{{QUIZ:Q03}}"}}
+      ]
+    }
+  ]
+}

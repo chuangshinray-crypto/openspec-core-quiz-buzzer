@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vibe-quiz｜課堂搶答</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><div class="shell"><a id="home-link" href="/">vibe-quiz</a><span id="role-label">課堂搶答</span></div></header>
+  <main class="shell">
+    <section id="landing" hidden>
+      <h1>課堂搶答</h1>
+      <p id="landing-activity">目前沒有活動</p>
+      <a class="button" href="/teacher/">我是老師</a>
+      <a class="button secondary" href="/student/">我是學生</a>
+      <a href="/prototype/">操作流程原型</a>
+    </section>
+
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section id="join-panel" hidden>
+      <h1>選擇組別</h1>
+      <p id="join-status"></p>
+      <form id="join-activity">
+        <label for="join-group">組別</label>
+        <select id="join-group" required></select>
+        <button id="join-button" disabled>加入組別</button>
+      </form>
+      <button id="refresh-groups" class="secondary" type="button">重新讀取組別</button>
+      <a href="/">返回首頁</a>
+    </section>
+
+    <section id="login-panel" hidden>
+      <h1 id="login-title"></h1>
+      <button id="google-login" type="button" hidden>用 Google 登入</button>
+      <form id="login">
+        <label for="code">老師通行碼</label>
+        <div class="row"><input id="code" type="password" required autocomplete="off"><button>登入</button></div>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="current">
+        <div class="current-header"><span id="connection" role="status">正在連線</span><span id="phase" role="status">等待中</span></div>
+        <h1 id="question">等待匯入題目</h1>
+        <button id="switch-group" type="button" class="secondary" hidden>選錯組別？重新選擇</button>
+        <p id="question-text"></p>
+        <div id="controls" class="row" hidden>
+          <button id="start" type="button">開始搶答</button>
+          <button id="close" type="button">結束搶答</button>
+          <button id="next" type="button" class="secondary">下一題</button>
+        </div>
+        <form id="submit" hidden>
+          <label for="answer">你的答案</label>
+          <textarea id="answer" rows="3" maxlength="5000" required></textarea>
+          <div id="extra-answers"></div>
+          <button>送出答案</button>
+        </form>
+        <p id="submitted" role="status" hidden>本組已送答。</p>
+        <ul id="submissions"></ul>
+      </section>
+
+      <div id="teacher-tools" class="tools" hidden>
+        <section>
+          <h2>Guided Notes</h2>
+          <p id="google-account" hidden></p>
+          <button id="google-picker" type="button" hidden>從 Google 雲端硬碟挑選</button>
+          <form id="catalog">
+            <label id="book-label" for="demo-book">合成範本</label>
+            <select id="demo-book">
+              <option value="demo-layout-a">範本 A｜自然科</option>
+              <option value="demo-layout-b">範本 B｜地理科</option>
+              <option value="demo-guided">題組＋單題｜老師判定</option>
+            </select>
+            <input id="google-book" placeholder="試算表網址或 ID" hidden>
+            <button class="secondary">讀取工作表</button>
+          </form>
+          <form id="import" hidden>
+            <label for="sheet">工作表</label>
+            <select id="sheet" required></select>
+            <button>匯入題目</button>
+          </form>
+          <p id="questions">尚未匯入。</p>
+          <ul id="import-details"></ul>
+          <form id="group-setup" hidden>
+            <label for="group-count">組數</label>
+            <input id="group-count" type="number" min="2" max="20" value="6" required>
+            <button id="configure-activity">建立活動</button>
+          </form>
+          <ul id="group-members"></ul>
+        </section>
+        <section>
+          <h2>答案寫回</h2>
+          <div class="row">
+            <button id="preview" class="secondary" type="button">預覽寫回</button>
+            <button id="write" type="button" disabled>確認寫回原表</button>
+          </div>
+          <p id="preview-title"></p>
+          <ul id="preview-items"></ul>
+        </section>
+      </div>
+
+      <section>
+        <h2>已結束結果</h2>
+        <ul id="scores"></ul>
+        <p id="no-results">目前尚無結果。</p>
+        <ul id="results" class="results"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
