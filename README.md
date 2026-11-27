@@ -38,7 +38,22 @@ python -m venv .venv
 
 1. 在同一個 Google Cloud 專案啟用 Google Sheets API、Google Drive API 與 Google Picker API。建立「網頁應用程式」OAuth 用戶端，將 `http://127.0.0.1:8000` 設為授權的 JavaScript 來源，並將 `http://127.0.0.1:8000/teacher/google/callback` 設為授權的重新導向 URI。若換用連接埠，兩處都要對應調整。測試中的 OAuth 應用須將登入帳號加入測試使用者。 [Google OAuth 設定](https://developers.google.com/identity/protocols/oauth2/web-server)
 2. 在啟動服務的環境中設定 `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`GOOGLE_API_KEY`、`GOOGLE_APP_ID`。APP ID 為 Google Cloud 專案編號。限制 Picker API 金鑰的允許來源與 API 範圍。用戶端密鑰留在本機環境，避免放進專案或對話。 [Google Picker 設定](https://developers.google.com/workspace/drive/picker/guides/web-picker)
-3. 執行 `.venv\Scripts\python.exe -m vibe_quiz --mode google`。從 `http://127.0.0.1:8000/teacher/` 點「用 Google 登入」，同意檔案存取權限，再從「從 Google 雲端硬碟挑選」選擇一份測試學習單。寫回需要所選帳號具編輯權限。
+3. 在專案根目錄開啟 PowerShell，執行下列指令。環境變數和啟動指令要在同一個 PowerShell 視窗執行。如果離線服務仍占用 8000 埠，先在離線服務的視窗按 `Ctrl+C`。
+
+   ```powershell
+   $env:GOOGLE_CLIENT_ID = Read-Host 'OAuth Client ID'
+   $secret = Read-Host 'OAuth Client Secret' -AsSecureString
+   $env:GOOGLE_CLIENT_SECRET = [System.Net.NetworkCredential]::new('', $secret).Password
+   Remove-Variable secret
+   $pickerKey = Read-Host 'Picker API Key' -AsSecureString
+   $env:GOOGLE_API_KEY = [System.Net.NetworkCredential]::new('', $pickerKey).Password
+   Remove-Variable pickerKey
+   $env:GOOGLE_APP_ID = Read-Host 'Google Cloud 專案編號'
+
+   .\.venv\Scripts\python.exe -m vibe_quiz --mode google
+   ```
+
+   保持 PowerShell 視窗開著。前往 `http://127.0.0.1:8000/teacher/`，點「用 Google 登入」，同意檔案存取權限，再按「從 Google 雲端硬碟挑選」選擇測試學習單。寫回需要所選帳號具編輯權限。
 4. 匯入後核對題數與填空位置，設定組數並建立活動。答完最後一題後先預覽，再確認寫回。送出後若出現逾時，先檢查原表與備份，再重新預覽。 [Google Sheets 批次更新文件](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate)
 
 ## 執行測試
